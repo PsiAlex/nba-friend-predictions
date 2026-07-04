@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --court-bg: #0b0f14;
+  --panel: #131a22;
+  --panel-raised: #1a222c;
+  --line: #263241;
+  --chalk: #edeae3;
+  --chalk-muted: #8b95a1;
+  --amber: #c77b3b;
+  --amber-bright: #e0955a;
+  --playoffs: #3fa772;
+  --playoffs-bg: rgba(63, 167, 114, 0.14);
+  --playin: #c9a227;
+  --playin-bg: rgba(201, 162, 39, 0.14);
+  --eliminated: #c1443c;
+  --eliminated-bg: rgba(193, 68, 60, 0.14);
+}
+
+html,
+body {
+  background-color: var(--court-bg);
+  color: var(--chalk);
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-oswald), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--amber);
+  color: #0b0f14;
+}
+
+* {
+  border-color: var(--line);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--court-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 6px;
+}
