@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifySessionToken, SESSION_COOKIE_NAME } from "./lib/auth";
 
-const PROTECTED_PREFIXES = ["/picks", "/bets", "/trades"];
+const PROTECTED_PREFIXES = ["/picks", "/bets", "/trades", "/reset"];
 
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -21,5 +21,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/picks/:path*", "/bets/:path*", "/trades/:path*"],
+  matcher: ["/picks/:path*", "/bets/:path*", "/trades/:path*", "/reset/:path*"],
 };

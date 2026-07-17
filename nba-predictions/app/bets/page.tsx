@@ -39,6 +39,7 @@ export default function BetsPage() {
   const router = useRouter();
   const [data, setData] = useState<BetsResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [currentUser, setCurrentUser] = useState<string | null>(null);
 
   async function load() {
     const res = await fetch("/api/bets");
@@ -49,6 +50,9 @@ export default function BetsPage() {
 
   useEffect(() => {
     load();
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => setCurrentUser(d.user ?? null));
     const interval = setInterval(load, 60_000); // light polling for live updates
     return () => clearInterval(interval);
   }, []);
@@ -106,6 +110,11 @@ export default function BetsPage() {
           <a href="/trades" className="text-sm underline" style={{ color: "var(--chalk-muted)" }}>
             manage trades
           </a>
+          {currentUser === "Alex" && (
+            <a href="/reset" className="text-sm underline" style={{ color: "var(--chalk-muted)" }}>
+              reset bets
+            </a>
+          )}
           <button onClick={logout} className="text-sm underline" style={{ color: "var(--chalk-muted)" }}>
             log out
           </button>

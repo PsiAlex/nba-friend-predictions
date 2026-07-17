@@ -148,24 +148,26 @@ export default function PicksPage() {
         </div>
       )}
 
-      <ConferenceSection
-        title="Eastern Conference"
-        teams={east}
-        picks={picks}
-        counts={countsFor(east)}
-        locked={locked}
-        reopened={reopened}
-        onPick={setPick}
-      />
-      <ConferenceSection
-        title="Western Conference"
-        teams={west}
-        picks={picks}
-        counts={countsFor(west)}
-        locked={locked}
-        reopened={reopened}
-        onPick={setPick}
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <ConferenceSection
+          title="Eastern Conference"
+          teams={east}
+          picks={picks}
+          counts={countsFor(east)}
+          locked={locked}
+          reopened={reopened}
+          onPick={setPick}
+        />
+        <ConferenceSection
+          title="Western Conference"
+          teams={west}
+          picks={picks}
+          counts={countsFor(west)}
+          locked={locked}
+          reopened={reopened}
+          onPick={setPick}
+        />
+      </div>
 
       {!locked && (
         <div className="mt-10">
@@ -249,7 +251,7 @@ function ConferenceSection({
           return (
             <div
               key={t.name}
-              className="flex items-center justify-between px-4 py-3"
+              className="flex items-center justify-between px-3 py-2"
               style={{
                 backgroundColor: i % 2 === 0 ? "var(--panel)" : "var(--panel-raised)",
               }}
@@ -258,10 +260,10 @@ function ConferenceSection({
                 {t.name}
                 {isReopened && (
                   <span
-                    className="ml-2 text-[10px] uppercase tracking-wide px-2 py-0.5 rounded"
+                    className="ml-2 text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded"
                     style={{ backgroundColor: "var(--playin-bg)", color: "var(--playin)" }}
                   >
-                    trade window
+                    trade
                   </span>
                 )}
               </span>
@@ -269,7 +271,7 @@ function ConferenceSection({
                 value={current ?? ""}
                 disabled={disabled}
                 onChange={(e) => onPick(t.name, e.target.value as Category)}
-                className="rounded px-3 py-1.5 text-sm outline-none disabled:opacity-50"
+                className="rounded px-2 py-1 text-xs outline-none disabled:opacity-50"
                 style={{
                   backgroundColor: current ? CAT_STYLE[current].bg : "var(--court-bg)",
                   color: current ? CAT_STYLE[current].fg : "var(--chalk-muted)",

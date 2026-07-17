@@ -33,20 +33,28 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json().catch(() => null);
-  const teamA = body?.teamA as string | undefined;
-  const teamB = body?.teamB as string | undefined;
+  const teams = body?.teams as string[] | undefined;
   const note = (body?.note as string | undefined)?.trim() || null;
 
   const validNames = new Set(TEAMS.map((t) => t.name));
-  if (!teamA || !teamB || !validNames.has(teamA) || !validNames.has(teamB)) {
+
+  if (!Array.isArray(teams) || teams.length < 2 || teams.length > 30) {
     return NextResponse.json(
-      { error: "Pick two valid teams involved in the trade." },
+      { error: "Pick between 2 and 30 teams involved in the trade." },
       { status: 400 }
     );
   }
-  if (teamA === teamB) {
+  const unique = new Set(teams);
+  if (unique.size !== teams.length) {
     return NextResponse.json(
-      { error: "Pick two different teams." },
+      { error: "The same team was picked more than once." },
+      { status: 400 }
+    );
+  }
+  const invalid = teams.filter((t) => !validNames.has(t));
+  if (invalid.length > 0) {
+    return NextResponse.json(
+      { error: `Not valid teams: ${invalid.join(", ")}` },
       { status: 400 }
     );
   }
@@ -57,8 +65,7 @@ export async function POST(req: NextRequest) {
   );
 
   const { error } = await supabaseAdmin.from("trades").insert({
-    team_a: teamA,
-    team_b: teamB,
+    teams,
     opened_at: openedAt.toISOString(),
     closes_at: closesAt.toISOString(),
     note,
