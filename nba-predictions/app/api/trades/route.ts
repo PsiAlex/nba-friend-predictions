@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifySessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
+import { verifySessionToken, SESSION_COOKIE_NAME, ADMIN_USER } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { TRADE_WINDOW_DAYS } from "@/lib/trades";
 import { TEAMS } from "@/lib/teams";
@@ -25,11 +25,17 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   const user = await getUser(req);
   if (!user) return NextResponse.json({ error: "Not logged in." }, { status: 401 });
+  if (user !== ADMIN_USER) {
+    return NextResponse.json(
+      { error: "Only Alex can flag trades and reopen picks." },
+      { status: 403 }
+    );
+  }
 
   const body = await req.json().catch(() => null);
   const teamA = body?.teamA as string | undefined;
   const teamB = body?.teamB as string | undefined;
-  const note = (body?.note as string | undefined) ?? null;
+  const note = (body?.note as string | undefined)?.trim() || null;
 
   const validNames = new Set(TEAMS.map((t) => t.name));
   if (!teamA || !teamB || !validNames.has(teamA) || !validNames.has(teamB)) {

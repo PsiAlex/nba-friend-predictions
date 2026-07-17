@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { TEAMS } from "@/lib/teams";
 
+const ADMIN_USER = "Alex";
+
 interface TradeRow {
   id: number;
   team_a: string;
@@ -20,6 +22,7 @@ export default function TradesPage() {
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [currentUser, setCurrentUser] = useState<string | null>(null);
 
   async function load() {
     const res = await fetch("/api/trades");
@@ -29,7 +32,12 @@ export default function TradesPage() {
 
   useEffect(() => {
     load();
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => setCurrentUser(d.user ?? null));
   }, []);
+
+  const isAdmin = currentUser === ADMIN_USER;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -61,64 +69,67 @@ export default function TradesPage() {
       </a>
       <h1 className="font-display text-3xl font-semibold mt-4 mb-2">Trade Windows</h1>
       <p className="text-sm mb-8" style={{ color: "var(--chalk-muted)" }}>
-        If a star or key player gets traded, flag the two teams here. Both teams
-        reopen for picks for 5 days.
+        {isAdmin
+          ? "Pick the two teams involved in a trade \u2014 both reopen for 5 days, even for people already locked in."
+          : "Only Alex can flag trades and reopen picks. Here's the history of what's been flagged so far."}
       </p>
 
-      <form
-        onSubmit={submit}
-        className="rounded-lg p-5 mb-10 space-y-3"
-        style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)" }}
-      >
-        <div className="grid grid-cols-2 gap-3">
-          <select
-            value={teamA}
-            onChange={(e) => setTeamA(e.target.value)}
-            className="rounded px-3 py-2 text-sm outline-none"
-            style={{ backgroundColor: "var(--court-bg)", border: "1px solid var(--line)", color: "var(--chalk)" }}
-          >
-            <option value="">Team A...</option>
-            {TEAMS.map((t) => (
-              <option key={t.name} value={t.name}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-          <select
-            value={teamB}
-            onChange={(e) => setTeamB(e.target.value)}
-            className="rounded px-3 py-2 text-sm outline-none"
-            style={{ backgroundColor: "var(--court-bg)", border: "1px solid var(--line)", color: "var(--chalk)" }}
-          >
-            <option value="">Team B...</option>
-            {TEAMS.map((t) => (
-              <option key={t.name} value={t.name}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <input
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-          placeholder="Note (optional) — e.g. player name"
-          className="w-full rounded px-3 py-2 text-sm outline-none"
-          style={{ backgroundColor: "var(--court-bg)", border: "1px solid var(--line)", color: "var(--chalk)" }}
-        />
-        {error && (
-          <p className="text-sm" style={{ color: "var(--eliminated)" }}>
-            {error}
-          </p>
-        )}
-        <button
-          type="submit"
-          disabled={!teamA || !teamB || submitting}
-          className="w-full rounded-lg py-2.5 font-display font-medium disabled:opacity-40"
-          style={{ backgroundColor: "var(--amber)", color: "#0b0f14" }}
+      {isAdmin && (
+        <form
+          onSubmit={submit}
+          className="rounded-lg p-5 mb-10 space-y-3"
+          style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)" }}
         >
-          {submitting ? "Opening..." : "Open 5-Day Trade Window"}
-        </button>
-      </form>
+          <div className="grid grid-cols-2 gap-3">
+            <select
+              value={teamA}
+              onChange={(e) => setTeamA(e.target.value)}
+              className="rounded px-3 py-2 text-sm outline-none"
+              style={{ backgroundColor: "var(--court-bg)", border: "1px solid var(--line)", color: "var(--chalk)" }}
+            >
+              <option value="">Team A...</option>
+              {TEAMS.map((t) => (
+                <option key={t.name} value={t.name}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={teamB}
+              onChange={(e) => setTeamB(e.target.value)}
+              className="rounded px-3 py-2 text-sm outline-none"
+              style={{ backgroundColor: "var(--court-bg)", border: "1px solid var(--line)", color: "var(--chalk)" }}
+            >
+              <option value="">Team B...</option>
+              {TEAMS.map((t) => (
+                <option key={t.name} value={t.name}>
+                  {t.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <input
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="Note (optional) — e.g. player name"
+            className="w-full rounded px-3 py-2 text-sm outline-none"
+            style={{ backgroundColor: "var(--court-bg)", border: "1px solid var(--line)", color: "var(--chalk)" }}
+          />
+          {error && (
+            <p className="text-sm" style={{ color: "var(--eliminated)" }}>
+              {error}
+            </p>
+          )}
+          <button
+            type="submit"
+            disabled={!teamA || !teamB || submitting}
+            className="w-full rounded-lg py-2.5 font-display font-medium disabled:opacity-40"
+            style={{ backgroundColor: "var(--amber)", color: "#0b0f14" }}
+          >
+            {submitting ? "Opening..." : "Open 5-Day Trade Window"}
+          </button>
+        </form>
+      )}
 
       <h2 className="font-display text-lg font-medium mb-3">History</h2>
       <div className="space-y-2">
