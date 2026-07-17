@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Oswald, Inter } from "next/font/google";
 import "./globals.css";
-import TradeNotifications from "./components/TradeNotifications";
 
 const oswald = Oswald({
   subsets: ["latin"],
@@ -28,7 +27,6 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${oswald.variable} ${inter.variable}`}>
         {children}
-        <TradeNotifications />
       </body>
     </html>
   );

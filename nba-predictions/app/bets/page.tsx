@@ -106,19 +106,31 @@ export default function BetsPage() {
             Everyone&rsquo;s Bets
           </h1>
         </div>
-        <div className="flex gap-4 items-center">
-          <a href="/trades" className="text-sm underline" style={{ color: "var(--chalk-muted)" }}>
-            manage trades
+        <nav className="flex gap-2 items-center flex-wrap">
+          <a
+            href="/trades"
+            className="text-xs px-3 py-1.5 rounded-full"
+            style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", color: "var(--chalk-muted)" }}
+          >
+            trades
           </a>
           {currentUser === "Alex" && (
-            <a href="/reset" className="text-sm underline" style={{ color: "var(--chalk-muted)" }}>
+            <a
+              href="/reset"
+              className="text-xs px-3 py-1.5 rounded-full"
+              style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", color: "var(--chalk-muted)" }}
+            >
               reset bets
             </a>
           )}
-          <button onClick={logout} className="text-sm underline" style={{ color: "var(--chalk-muted)" }}>
+          <button
+            onClick={logout}
+            className="text-xs px-3 py-1.5 rounded-full"
+            style={{ backgroundColor: "var(--panel)", border: "1px solid var(--line)", color: "var(--chalk-muted)" }}
+          >
             log out
           </button>
-        </div>
+        </nav>
       </header>
 
       {/* Net totals */}

@@ -19,7 +19,22 @@ export async function GET(req: NextRequest) {
     .order("opened_at", { ascending: false });
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ trades: data ?? [] });
+
+  const { data: acks } = await supabaseAdmin
+    .from("trade_acks")
+    .select("trade_id, status")
+    .eq("user_name", user);
+
+  const ackMap = new Map((acks ?? []).map((a) => [a.trade_id, a.status]));
+  const now = Date.now();
+
+  const trades = (data ?? []).map((t) => {
+    const active = new Date(t.closes_at).getTime() > now;
+    const myStatus = ackMap.get(t.id) ?? (active ? "pending" : "closed");
+    return { ...t, active, myStatus };
+  });
+
+  return NextResponse.json({ trades });
 }
 
 export async function POST(req: NextRequest) {

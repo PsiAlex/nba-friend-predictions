@@ -102,7 +102,7 @@ export default function PicksPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-10 max-w-5xl mx-auto">
+    <main className="min-h-screen px-4 py-10 max-w-6xl mx-auto">
       <header className="flex items-center justify-between mb-8">
         <div>
           <p
@@ -148,25 +148,30 @@ export default function PicksPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <ConferenceSection
-          title="Eastern Conference"
-          teams={east}
-          picks={picks}
-          counts={countsFor(east)}
-          locked={locked}
-          reopened={reopened}
-          onPick={setPick}
-        />
-        <ConferenceSection
-          title="Western Conference"
-          teams={west}
-          picks={picks}
-          counts={countsFor(west)}
-          locked={locked}
-          reopened={reopened}
-          onPick={setPick}
-        />
+      <div className="overflow-x-auto">
+        <div
+          className="grid gap-6"
+          style={{ gridTemplateColumns: "repeat(2, minmax(280px, 1fr))", minWidth: 580 }}
+        >
+          <ConferenceSection
+            title="Eastern Conference"
+            teams={east}
+            picks={picks}
+            counts={countsFor(east)}
+            locked={locked}
+            reopened={reopened}
+            onPick={setPick}
+          />
+          <ConferenceSection
+            title="Western Conference"
+            teams={west}
+            picks={picks}
+            counts={countsFor(west)}
+            locked={locked}
+            reopened={reopened}
+            onPick={setPick}
+          />
+        </div>
       </div>
 
       {!locked && (
@@ -224,15 +229,20 @@ function ConferenceSection({
 }) {
   return (
     <section className="mb-10">
-      <div className="flex items-baseline justify-between mb-3">
-        <h2 className="font-display text-xl font-medium">{title}</h2>
-        <div className="flex gap-3 text-xs">
-          {CATS.map((cat) => {
+      <div className="mb-3">
+        <h2 className="font-display text-xl font-medium mb-1">{title}</h2>
+        <div className="flex text-xs" style={{ gap: "10px" }}>
+          {CATS.map((cat, idx) => {
             const ok = counts[cat] === REQUIRED_COUNTS[cat];
             return (
               <span
                 key={cat}
-                style={{ color: ok ? CAT_STYLE[cat].fg : "var(--chalk-muted)" }}
+                style={{
+                  color: ok ? CAT_STYLE[cat].fg : "var(--chalk-muted)",
+                  paddingLeft: idx > 0 ? "10px" : 0,
+                  borderLeft: idx > 0 ? "1px solid var(--line)" : "none",
+                  whiteSpace: "nowrap",
+                }}
               >
                 {cat}: {counts[cat]}/{REQUIRED_COUNTS[cat]}
               </span>
