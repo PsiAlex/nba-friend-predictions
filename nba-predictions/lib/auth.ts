@@ -45,3 +45,5 @@ export async function verifySessionToken(
 }
 
 export const SESSION_COOKIE_NAME = COOKIE_NAME;
+// Only this user is allowed to flag trades / reopen picks.
+export const ADMIN_USER: UserName = "Alex";
