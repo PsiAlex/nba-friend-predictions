@@ -41,7 +41,7 @@ export const TEAMS: Team[] = [
   { name: "Utah Jazz", conference: "West", espnAbbrev: "UTAH" },
 ];
 
-export const USERS = ["Alex", "Axel", "Luis", "Jonas"] as const;
+export const USERS = ["Alex", "Axel", "Luis", "Jonas", "Leo"] as const;
 export type UserName = (typeof USERS)[number];
 
 export type Category = "Playoffs" | "Play-In" | "Eliminated";

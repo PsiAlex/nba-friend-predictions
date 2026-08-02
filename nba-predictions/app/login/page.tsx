@@ -2,8 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { USERS } from "@/lib/teams";
 
-const NAMES = ["Alex", "Axel", "Luis", "Jonas"];
+// Colors scoped to this page only — the rest of the site keeps its
+// dark court/amber theme, only the login screen uses navy/orange.
+const NAVY_BG = "#0b1050";
+const ORANGE = "#f2801f";
+const ORANGE_BRIGHT = "#ff9a3d";
+const CARD_BG = "#151a5e";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -38,33 +44,37 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm">
+    <main
+      className="min-h-screen flex items-center justify-center px-4"
+      style={{ backgroundColor: NAVY_BG }}
+    >
+      <div className="w-full max-w-2xl">
         <div className="text-center mb-10">
           <p
-            className="font-display uppercase tracking-[0.3em] text-xs"
-            style={{ color: "var(--amber)" }}
+            className="font-serif uppercase tracking-[0.3em] text-xs font-semibold"
+            style={{ color: ORANGE }}
           >
             Season 2025&ndash;26
           </p>
-          <h1 className="font-display text-4xl font-semibold mt-2">
+          <h1 className="font-serif text-4xl font-bold mt-3" style={{ color: "#f5f3ec" }}>
             Playoff Picks
           </h1>
-          <p className="mt-2 text-sm" style={{ color: "var(--chalk-muted)" }}>
+          <p className="mt-3 font-serif text-base" style={{ color: "#8a8fc0" }}>
             Pick your name, enter your PIN.
           </p>
         </div>
 
         {!name ? (
-          <div className="grid grid-cols-2 gap-3">
-            {NAMES.map((n) => (
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-4">
+            {USERS.map((n) => (
               <button
                 key={n}
                 onClick={() => setName(n)}
-                className="rounded-lg py-6 font-display text-xl font-medium transition-colors"
+                className="rounded py-8 font-serif text-lg font-medium transition-transform hover:-translate-y-0.5"
                 style={{
-                  backgroundColor: "var(--panel)",
-                  border: "1px solid var(--line)",
+                  backgroundColor: ORANGE,
+                  color: "#1a1300",
+                  border: "3px solid #05070f",
                 }}
               >
                 {n}
@@ -72,9 +82,11 @@ export default function LoginPage() {
             ))}
           </div>
         ) : (
-          <form onSubmit={submit} className="space-y-4">
+          <form onSubmit={submit} className="max-w-sm mx-auto space-y-4">
             <div className="flex items-center justify-between">
-              <span className="font-display text-2xl">{name}</span>
+              <span className="font-serif text-2xl font-bold" style={{ color: "#f5f3ec" }}>
+                {name}
+              </span>
               <button
                 type="button"
                 onClick={() => {
@@ -82,8 +94,8 @@ export default function LoginPage() {
                   setPin("");
                   setError(null);
                 }}
-                className="text-sm underline"
-                style={{ color: "var(--chalk-muted)" }}
+                className="font-serif text-sm underline"
+                style={{ color: "#8a8fc0" }}
               >
                 not you?
               </button>
@@ -96,23 +108,25 @@ export default function LoginPage() {
               value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
               placeholder="PIN"
-              className="w-full text-center text-2xl tracking-[0.5em] rounded-lg py-4 outline-none"
+              className="w-full text-center text-2xl tracking-[0.5em] rounded py-4 outline-none font-serif"
               style={{
-                backgroundColor: "var(--panel)",
-                border: "1px solid var(--line)",
-                color: "var(--chalk)",
+                backgroundColor: CARD_BG,
+                border: "2px solid #2a3080",
+                color: "#f5f3ec",
               }}
             />
             {error && (
-              <p className="text-sm" style={{ color: "var(--eliminated)" }}>
+              <p className="font-serif text-sm" style={{ color: "#ff6b6b" }}>
                 {error}
               </p>
             )}
             <button
               type="submit"
               disabled={pin.length !== 4 || loading}
-              className="w-full rounded-lg py-3 font-display font-medium text-lg disabled:opacity-40"
-              style={{ backgroundColor: "var(--amber)", color: "#0b0f14" }}
+              className="w-full rounded py-3 font-serif font-bold text-lg disabled:opacity-40"
+              style={{ backgroundColor: ORANGE, color: "#1a1300", border: "3px solid #05070f" }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = ORANGE_BRIGHT)}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = ORANGE)}
             >
               {loading ? "Checking..." : "Enter"}
             </button>
